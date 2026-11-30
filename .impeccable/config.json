@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-11-30T19:14:50.916Z",
+        "reason": "Claude: alerts/Logic.js builds HTML email; Arial is the email-safe face, web fonts don't load reliably in mail clients"
+      }
+    ]
+  }
+}

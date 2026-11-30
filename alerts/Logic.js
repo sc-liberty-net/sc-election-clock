@@ -234,7 +234,7 @@ function composeEmail(entry, cfg, today) {
     var L = itemLine_(it, today);
     text.push(L.head.toUpperCase() + ' — ' + it.e.title, fmtDate(it.e.date) + ' (' + L.when + ') · ' + (it.e.where || ''), L.note, it.e.url || '', '');
     html.push(
-      '<div style="border-left:4px solid #f0c65f;padding:6px 0 6px 12px;margin:0 0 18px">' +
+      '<div style="border-top:1px solid #d5dbe5;padding:12px 0 0;margin:0 0 18px">' +
       '<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b7a90">' + escHtml(L.head) + '</div>' +
       '<div style="font-size:17px;font-weight:bold">' + escHtml(it.e.title) + '</div>' +
       '<div>' + escHtml(fmtDate(it.e.date)) + ' · ' + escHtml(L.when) + ' · ' + escHtml(it.e.where || '') + '</div>' +
