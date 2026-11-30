@@ -17,6 +17,7 @@ and special — that keeps itself current without anyone editing it.
 | `INSTALL.md` | **Start here.** Step-by-step upload and verification. |
 | `SETUP.md` | Background on hosting choices and how the pieces fit. |
 | `scripts/fetch-seats.mjs` | Seats and incumbents for the General Assembly, plus the statewide officeholders. |
+| `alerts/` | **Election Alerts** — the Google Sheet and script behind the page's sign-up box. Its own README says how it works and how to turn it on. |
 
 **Security**
 
@@ -33,8 +34,9 @@ Panel notes are escaped too. They arrive in `data/seats.json`, which is fetched 
 else; inserting them as raw markup was an executing cross-site scripting hole.
 
 A `<meta>` Content-Security-Policy closes what is left: no external scripts, no objects, no
-frames, no form submissions, and `connect-src` limited to this origin plus scvotes.gov, so a
-tampered file cannot exfiltrate anywhere. Every outbound link carries
+frames, no form submissions, and `connect-src` limited to this origin, scvotes.gov, and the
+two Google Apps Script hosts the alerts sign-up posts to, so a tampered file cannot
+exfiltrate anywhere else. Every outbound link carries
 `rel="noopener noreferrer"`.
 
 **Where The Data Comes From**

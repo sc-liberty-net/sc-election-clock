@@ -10,8 +10,12 @@
      writes their values into the DOM. Inline script and style are the page's own
      and must stay allowed; everything else is closed. connect-src names the two
      hosts the Check buttons talk to, so a tampered file cannot exfiltrate to a
-     fourth. frame-ancestors is omitted because a <meta> CSP cannot carry it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://scvotes.gov https://vrems.scvotes.sc.gov; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+     fourth. The two Google hosts are the alerts sign-up: Apps Script answers
+     from script.google.com by redirecting to script.googleusercontent.com, so
+     both are needed. form-action stays 'none' — the sign-up is sent by script,
+     never by a form navigating away.
+     frame-ancestors is omitted because a <meta> CSP cannot carry it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://scvotes.gov https://vrems.scvotes.sc.gov https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
 <meta name="color-scheme" content="dark">
 <!-- The mark: a clock whose hands, at 10:08, make a check mark. -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -906,6 +910,53 @@
 
   .hidden { display: none !important; }
 
+  /* ---- election alerts sign-up ----
+     The Special-Elections yellow, because what it mostly delivers is word of a
+     special election the day it is called. Every field says what it is for. */
+  .alerts { border: 1px solid var(--line); border-top: 3px solid var(--sp); border-radius: 16px;
+            background: var(--panel); padding: 24px 24px 20px; box-shadow: var(--shadow); margin: 18px 0 0; }
+  .alerts h2 { font-size: 18px; font-weight: 640; margin: 0 0 6px; letter-spacing: -.01em; }
+  .alerts .lede { font-size: 13.5px; color: var(--ink-dim); line-height: 1.6; margin: 0 0 18px; max-width: 620px; }
+  .al-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .al-wide { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .al-grid { grid-template-columns: 1fr; } .alerts { padding: 20px 16px 18px; } }
+  .al-field label, .al-legend { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+  .al-opt { font-weight: 400; color: var(--ink-faint); }
+  .al-field input, .al-field select {
+    width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: inherit; font-size: 14px;
+  }
+  .al-field input:focus-visible, .al-field select:focus-visible, .al-choice input:focus-visible,
+  .al-submit:focus-visible { outline: 2px solid var(--sp); outline-offset: 1px; }
+  .al-field input[aria-invalid="true"], .al-field select[aria-invalid="true"] { border-color: var(--ed); }
+  .al-hint { font-size: 12px; color: var(--ink-faint); margin: 6px 0 0; line-height: 1.5; }
+  .al-hint.err { color: var(--ed); }
+  .al-scope { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .al-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .al-choices { grid-template-columns: 1fr; } }
+  .al-choice {
+    display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; min-height: 44px; box-sizing: border-box;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); cursor: pointer;
+    font-size: 13px; line-height: 1.45; color: var(--ink);
+  }
+  .al-choice:has(input:checked) { border-color: var(--sp); }
+  .al-choice input { accent-color: var(--sp); width: 18px; height: 18px; margin: 1px 0 0; flex: none; }
+  .al-choice small { display: block; color: var(--ink-faint); font-size: 12px; margin-top: 2px; }
+  .al-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+  .al-submit {
+    min-height: 44px; padding: 12px 22px; border-radius: 9px; border: 1px solid var(--sp);
+    background: var(--sp); color: var(--bg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .al-submit:hover:not(:disabled) { filter: brightness(1.08); }
+  .al-submit:disabled { opacity: .6; cursor: progress; }
+  .al-fine { font-size: 12px; color: var(--ink-faint); line-height: 1.55; margin: 14px 0 0; }
+  .al-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .al-done { font-size: 14px; line-height: 1.65; color: var(--ink); }
+  .al-done b { color: var(--sp); }
+  .al-banner { border: 1px solid var(--sp); border-radius: 12px; background: var(--panel); padding: 14px 16px;
+               margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--ink); box-shadow: var(--shadow); }
+  .al-banner.bad { border-color: var(--ed); }
+
   /* Ten transitions and one infinite spinner. A reader who has asked their system
      to reduce motion has usually asked for a reason — vestibular symptoms, or a
      screen-reader workflow that repeated repaints disrupt. Nothing here conveys
@@ -955,6 +1006,8 @@
   </div>
 </noscript>
 <div class="wrap">
+
+  <div class="al-banner hidden" id="alBanner" role="status" tabindex="-1"></div>
 
   <header>
     <div class="masthead">
@@ -1111,6 +1164,55 @@
     </div>
     <span class="feedmsg" id="feedMsg"></span>
   </div>
+
+  <!-- Election alerts. The form posts to a Google Apps Script that keeps the list
+       in a Google Sheet and sends the mail (the alerts/ folder). Until ALERTS_URL
+       is filled in below, the form runs in preview and saves nothing. -->
+  <section class="alerts" id="alerts" aria-labelledby="alTitle">
+    <h2 id="alTitle">Get Election Alerts</h2>
+    <p class="lede">The calendar above gets checked on its own every six hours. Sign up and we'll email you when a special election is called near you, plus reminders before each election: when registration is about to close, a week out, and the day before.</p>
+    <form id="alForm" novalidate>
+      <div class="al-grid">
+        <div class="al-field">
+          <label for="alEmail">Email</label>
+          <input id="alEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="alEmailHint">
+          <p class="al-hint" id="alEmailHint">Where the alerts go. You'll get one email to confirm it's you.</p>
+        </div>
+        <div class="al-field">
+          <label for="alCounty">County</label>
+          <select id="alCounty" name="county" required aria-describedby="alCountyHint"><option value="">Choose your county</option></select>
+          <p class="al-hint" id="alCountyHint">Required. This is how we know which races are yours.</p>
+        </div>
+        <div class="al-field">
+          <label for="alTown">Town or city <span class="al-opt">(optional)</span></label>
+          <input id="alTown" name="town" type="text" autocomplete="address-level2" maxlength="60" aria-describedby="alTownHint">
+          <p class="al-hint" id="alTownHint">Narrows your alerts: we'll skip other towns' city and town council elections in your county.</p>
+        </div>
+        <div class="al-field">
+          <label for="alZip">ZIP code <span class="al-opt">(optional)</span></label>
+          <input id="alZip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="29[0-9]{3}" aria-describedby="alZipHint">
+          <p class="al-hint" id="alZipHint">Lets us narrow alerts further, to district races like state House and school board, as we add them.</p>
+        </div>
+        <fieldset class="al-scope al-wide">
+          <legend class="al-legend">Which elections?</legend>
+          <div class="al-choices">
+            <label class="al-choice"><input type="radio" name="scope" value="local" checked><span>Just my area<small>Your county, plus statewide races everyone votes in.</small></span></label>
+            <label class="al-choice"><input type="radio" name="scope" value="state"><span>All of South Carolina<small>Every election in the state, wherever it is.</small></span></label>
+          </div>
+        </fieldset>
+        <div class="al-wide">
+          <label class="al-choice"><input type="checkbox" name="liberty" id="alLiberty"><span>Also send me news from South Carolina's liberty movement<small>Optional. Occasional updates from the people who run this page about freedom and peace in SC. Leave it unchecked and you'll get election alerts only.</small></span></label>
+        </div>
+      </div>
+      <div class="al-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="al-actions">
+        <button class="al-submit" id="alSubmit" type="submit">Turn On Alerts</button>
+        <span class="al-hint" id="alStatus" role="status" aria-live="polite"></span>
+      </div>
+      <p class="al-fine">Your email and answers stay with the people who run this page and are used for the alerts you choose here. Every email has a one-click link to stop them.</p>
+    </form>
+    <div class="al-done hidden" id="alDone" tabindex="-1"></div>
+  </section>
 
   <div class="offyear hidden" id="offyear">
     <h2 id="offTitle">No Statewide Election Scheduled</h2>
@@ -3034,6 +3136,134 @@
   renderYear();
   loadFeed();
   setInterval(tick, 1000);
+})();
+</script>
+<script>
+/* ---------- election alerts sign-up ----------
+   Posts JSON as text/plain, so the browser sends it to Apps Script without a
+   pre-flight request. The script answers "check your email" for every valid
+   address, new or not, so the form can't be used to learn who is on the list.
+   ?confirm=… and ?stop=… are the links in the emails: they land here, and this
+   page passes the token on, so nobody is ever sent to a Google address. */
+(function () {
+  // The Apps Script web app's /exec address. Blank = preview mode: nothing is sent.
+  var ALERTS_URL = '';
+
+  var COUNTIES = ['Abbeville','Aiken','Allendale','Anderson','Bamberg','Barnwell','Beaufort','Berkeley',
+    'Calhoun','Charleston','Cherokee','Chester','Chesterfield','Clarendon','Colleton','Darlington','Dillon',
+    'Dorchester','Edgefield','Fairfield','Florence','Georgetown','Greenville','Greenwood','Hampton','Horry',
+    'Jasper','Kershaw','Lancaster','Laurens','Lee','Lexington','McCormick','Marion','Marlboro','Newberry',
+    'Oconee','Orangeburg','Pickens','Richland','Saluda','Spartanburg','Sumter','Union','Williamsburg','York'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('alForm'), sel = $('alCounty');
+  if (!form || !sel) return;
+  COUNTIES.forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c; o.textContent = c + ' County';
+    sel.appendChild(o);
+  });
+
+  function post(payload) {
+    return fetch(ALERTS_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload)
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  function text(el, s) { el.textContent = s; }
+
+  // ---- the links in the emails ----
+  var q = new URLSearchParams(location.search);
+  var action = q.has('confirm') ? 'confirm' : q.has('stop') ? 'stop' : null;
+  if (action) {
+    var token = q.get(action) || '';
+    var banner = $('alBanner');
+    banner.classList.remove('hidden');
+    text(banner, action === 'confirm' ? 'Turning on your alerts…' : 'Stopping your alerts…');
+    // Take the token out of the address bar so it isn't bookmarked or shared.
+    history.replaceState(null, '', location.pathname + location.hash);
+    var done = function (msg, bad) { text(banner, msg); banner.classList.toggle('bad', !!bad); banner.focus(); };
+    if (!ALERTS_URL || !/^[a-f0-9]{32}$/.test(token)) {
+      done('That link isn’t valid. If you copied it from an email, make sure you got all of it.', true);
+    } else {
+      post({ action: action, token: token }).then(function (r) {
+        if (action === 'stop') return done(r.ok ? 'Done. You won’t get any more alert emails. You can sign up again any time below.' : 'That link isn’t valid anymore.', !r.ok);
+        if (r.ok) return done('Your alerts are on for ' + (r.area || 'your area') + '. You’ll hear from us when an election is called and before each one.');
+        if (r.state === 'stopped') return done('These alerts were stopped. To turn them back on, sign up again below.', true);
+        done('That link isn’t valid anymore. Sign up again below and we’ll send a fresh one.', true);
+      }).catch(function () { done('Couldn’t reach the alerts service just now. Please try the link again in a few minutes.', true); });
+    }
+  }
+
+  // ---- the form ----
+  var fields = { email: $('alEmail'), county: sel, zip: $('alZip') };
+  var hints = {
+    email: [$('alEmailHint'), 'Enter an email address like name@example.com.'],
+    county: [$('alCountyHint'), 'Choose your county.'],
+    zip: [$('alZipHint'), 'South Carolina ZIP codes are five digits starting with 29. Or leave it blank.']
+  };
+  var original = {};
+  Object.keys(hints).forEach(function (k) { original[k] = hints[k][0].textContent; });
+
+  function flag(k, bad) {
+    fields[k].setAttribute('aria-invalid', bad ? 'true' : 'false');
+    hints[k][0].classList.toggle('err', bad);
+    text(hints[k][0], bad ? hints[k][1] : original[k]);
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = {
+      email: fields.email.value.trim(),
+      county: sel.value,
+      town: $('alTown').value.trim(),
+      zip: fields.zip.value.trim(),
+      scope: (form.querySelector('input[name="scope"]:checked') || {}).value === 'state' ? 'state' : 'local',
+      liberty: $('alLiberty').checked,
+      website: form.elements.website.value
+    };
+    var bad = {
+      email: !/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(d.email),
+      county: !d.county,
+      zip: !!d.zip && !/^29\d{3}$/.test(d.zip)
+    };
+    var first = null;
+    Object.keys(bad).forEach(function (k) { flag(k, bad[k]); if (bad[k] && !first) first = fields[k]; });
+    if (first) { first.focus(); return; }
+
+    var btn = $('alSubmit'), status = $('alStatus');
+    btn.disabled = true; text(status, 'Signing you up…');
+    var finish = function () {
+      var doneEl = $('alDone');
+      form.classList.add('hidden');
+      doneEl.classList.remove('hidden');
+      doneEl.innerHTML = '';
+      var p1 = document.createElement('p');
+      p1.innerHTML = '<b>One more step.</b> Check your inbox for an email from <b>SC Election Clock</b> with the subject ' +
+        '“Confirm your South Carolina election alerts.” Click the button in it to turn your alerts on.';
+      var p2 = document.createElement('p');
+      p2.className = 'al-hint';
+      p2.textContent = 'Not there in a few minutes? Look in your Promotions or Spam folder.';
+      doneEl.appendChild(p1); doneEl.appendChild(p2);
+      if (!ALERTS_URL) {
+        var p3 = document.createElement('p');
+        p3.className = 'al-hint err';
+        p3.textContent = 'Preview: this box isn’t connected to the Google Sheet yet, so nothing was saved or sent.';
+        doneEl.appendChild(p3);
+      }
+      doneEl.focus();
+    };
+    if (!ALERTS_URL) { setTimeout(finish, 400); return; }
+    post(d).then(function (r) {
+      if (r.ok) return finish();
+      btn.disabled = false;
+      if (r.state === 'invalid' && fields[r.field]) { text(status, ''); flag(r.field, true); fields[r.field].focus(); return; }
+      text(status, r.state === 'busy' ? 'Lots of sign-ups right now. Please try again in a minute.' : 'Something went wrong. Please try again.');
+    }).catch(function () {
+      btn.disabled = false;
+      text(status, 'Couldn’t reach the alerts service. Check your connection and try again.');
+    });
+  });
 })();
 </script>
 </body>
