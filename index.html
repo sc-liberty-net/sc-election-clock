@@ -913,37 +913,25 @@
   /* ---- election alerts sign-up ----
      The Special-Elections yellow, because what it mostly delivers is word of a
      special election the day it is called. Every field says what it is for. */
-  /* Closed, it is one of the panel bars in shape and size, but sunk like a text
-     field (the countdown tiles' well) with faint hint text, so it reads as
-     "type your email here". Open, it becomes a normal panel with the yellow rule. */
+  /* One of the panel bars, built the same way: a 3px rule on the top edge, a
+     chevron and a plain title. Its colour is the Special-Elections yellow. */
   .al-panel {
     margin: 0 0 8px; border: 1px solid var(--line); border-radius: 16px;
-    background: var(--panel-2); box-shadow: inset 0 1px 2px rgba(0,0,0,.45);
-    overflow: hidden; position: relative; transition: border-color .12s ease;
+    background: var(--panel); box-shadow: var(--shadow);
+    overflow: hidden; position: relative;
   }
-  .al-panel:not([open]):hover { border-color: var(--sp); }
-  .al-panel[open] { background: var(--panel); box-shadow: var(--shadow); }
-  .al-panel[open]::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--sp); z-index: 1; }
+  .al-panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--sp); z-index: 1; }
   .al-panel > summary {
-    list-style: none; cursor: text; padding: 18px 20px 16px;
+    list-style: none; cursor: pointer; padding: 18px 20px 16px;
     display: flex; align-items: center; gap: 11px;
     box-sizing: border-box; min-height: 57px;   /* the height of the badge-carrying bars below it */
   }
-  .al-panel[open] > summary { cursor: pointer; }
   .al-panel > summary::-webkit-details-marker { display: none; }
   .al-panel > summary:focus-visible { outline: 2px solid var(--sp); outline-offset: -2px; }
-  .al-ico { flex: none; color: var(--sp); }
-  .al-ph { flex: 1; min-width: 0; font-size: 15px; line-height: 1; color: var(--ink-faint);
-           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .al-go { flex: none; margin-left: auto; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-           font-weight: 700; color: var(--sp); border: 1px solid currentColor; border-radius: 5px; padding: 3px 7px; }
-  .al-panel > summary .al-chev { color: var(--sp); transform: rotate(90deg); }
-  .al-panel > summary .al-title { color: var(--sp); }
-  .al-panel:not([open]) .al-chev, .al-panel:not([open]) .al-title,
-  .al-panel[open] .al-ico, .al-panel[open] .al-ph, .al-panel[open] .al-go { display: none; }
-  /* On a phone the hint needs the whole bar; the chip goes before the words get cut. */
-  .al-panel { container-type: inline-size; }
-  @container (max-width: 400px) { .al-go { display: none; } }
+  .al-panel > summary .al-chev { color: var(--sp); }
+  .al-panel[open] > summary .al-chev { transform: rotate(90deg); }
+  .al-panel > summary:hover .al-title,
+  .al-panel[open] > summary .al-title { color: var(--sp); }
   .al-body { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
   .al-body .lede { font-size: 13.5px; color: var(--ink-dim); line-height: 1.6; margin: 0 0 18px; max-width: 620px; }
   .al-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
@@ -1068,16 +1056,12 @@
     </div>
   </header>
 
-  <!-- Election alerts. Closed, the bar reads like an empty email field: a tap opens
-       it into the full form and puts the cursor in the email box. It wears the
-       panels' shape and size so it sits in the stack like one of them. The form
+  <!-- Election alerts. A panel bar like the others; a tap opens it into the full
+       form and puts the cursor in the email box. The form
        posts to a Google Apps Script that keeps the list in a Google Sheet and sends
        the mail (the alerts/ folder). -->
   <details class="al-panel" id="alerts">
-    <summary aria-label="Get election alerts: enter your email to sign up">
-      <svg class="al-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-      <span class="al-ph">Enter your email for election alerts</span>
-      <span class="al-go">Sign Up</span>
+    <summary>
       <span class="sp-chev al-chev">&#9654;</span>
       <span class="sp-title al-title">Get Election Alerts</span>
     </summary>
