@@ -1,0 +1,17 @@
+{
+  "scriptId": "1cl__dOCdCjvnzL300Wpf8LH_fKT0Y9UnVDcrbcRwRUAKkkMoujEZ1MR3",
+  "rootDir": "",
+  "parentId": "1RK3hfEdYQ5NDhulB74uUr3SVCygSRhiFNbv_L2ukqR8",
+  "scriptExtensions": [
+    ".js",
+    ".gs"
+  ],
+  "htmlExtensions": [
+    ".html"
+  ],
+  "jsonExtensions": [
+    ".json"
+  ],
+  "filePushOrder": ["Logic.js", "Code.js"],
+  "skipSubdirectories": false
+}
