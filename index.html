@@ -874,39 +874,6 @@
   @media (prefers-reduced-motion: reduce) {
     .tick { animation: none; } .bar > i { transition: none; }
   }
-  /* ---- campaign disclaimer ----
-     Deliberately not folded into the footer above it. That footer is sourcing
-     and methodology — where the dates come from, which ones are projections.
-     This is who paid for the page, which is a different kind of statement and
-     the one thing on the page that must not be findable only by reading a
-     paragraph about statute citations to its end.
-
-     So: its own rule, its own line, sitting on the page ground rather than
-     inside a panel, because it is an attribution and not content. And set at
-     14px — larger than the footnotes it follows — because "clear and
-     conspicuous" is the bar a paid-for line has to clear. */
-  .paidfor {
-    margin: 26px 0 0;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    text-align: center;
-    font-size: 14px;
-    line-height: 1.5;
-    letter-spacing: .02em;
-    color: var(--ink-dim);
-  }
-  /* The committee name is the link, and it keeps the underline every other
-     external link on this page carries — a disclaimer that hides the fact it
-     is clickable is worse than one that is plain text. */
-  .paidfor a {
-    color: var(--ink); font-weight: 650;
-    letter-spacing: .06em; white-space: nowrap;
-    text-decoration: underline; text-underline-offset: 3px;
-    text-decoration-color: var(--ink-faint);
-    transition: color .12s ease, text-decoration-color .12s ease;
-  }
-  .paidfor a:hover { color: var(--ev); text-decoration-color: var(--ev); }
-  .paidfor a:focus-visible { outline: 2px solid var(--ev); outline-offset: 3px; border-radius: 3px; }
 
   .hidden { display: none !important; }
 
@@ -1076,31 +1043,31 @@
           </div>
           <div class="al-field">
             <label for="alCounty">County</label>
-            <select id="alCounty" name="county" required aria-describedby="alCountyHint"><option value="">Choose your county</option></select>
+            <select id="alCounty" name="county" required aria-describedby="alCountyHint"><option value="">Choose Your County</option></select>
             <p class="al-hint" id="alCountyHint">Required. This is how we know which races are yours.</p>
           </div>
           <div class="al-field">
-            <label for="alTown">Town or city <span class="al-opt">(optional)</span></label>
+            <label for="alTown">Town Or City <span class="al-opt">(Optional)</span></label>
             <input id="alTown" name="town" type="text" autocomplete="address-level2" maxlength="60" aria-describedby="alTownHint">
             <p class="al-hint" id="alTownHint">Narrows your alerts: we'll skip other towns' city and town council elections in your county.</p>
           </div>
           <div class="al-field">
-            <label for="alZip">ZIP code <span class="al-opt">(optional)</span></label>
+            <label for="alZip">ZIP Code <span class="al-opt">(Optional)</span></label>
             <input id="alZip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="29[0-9]{3}" aria-describedby="alZipHint">
             <p class="al-hint" id="alZipHint">Lets us narrow alerts further, to district races like state House and school board, as we add them.</p>
           </div>
           <fieldset class="al-scope al-wide">
-            <legend class="al-legend">Which elections?</legend>
+            <legend class="al-legend">Which Elections?</legend>
             <div class="al-choices">
-              <label class="al-choice"><input type="radio" name="scope" value="local" checked><span>Just my area<small>Your county, plus statewide races everyone votes in.</small></span></label>
-              <label class="al-choice"><input type="radio" name="scope" value="state"><span>All of South Carolina<small>Every election in the state, wherever it is.</small></span></label>
+              <label class="al-choice"><input type="radio" name="scope" value="local" checked><span>Just My Area<small data-titlecase="off">Your county, plus statewide races everyone votes in.</small></span></label>
+              <label class="al-choice"><input type="radio" name="scope" value="state"><span>All Of South Carolina<small data-titlecase="off">Every election in the state, wherever it is.</small></span></label>
             </div>
           </fieldset>
           <div class="al-wide">
-            <label class="al-choice"><input type="checkbox" name="liberty" id="alLiberty"><span>Also send me news from South Carolina's liberty movement<small>Optional. Occasional updates from the people who run this page about freedom and peace in SC. Leave it unchecked and you'll get election alerts only.</small></span></label>
+            <label class="al-choice"><input type="checkbox" name="liberty" id="alLiberty"><span>Also Send Me News From South Carolina's Liberty Movement<small data-titlecase="off">Optional. Occasional updates from the people who run this page about freedom and peace in SC. Leave it unchecked and you'll get election alerts only.</small></span></label>
           </div>
         </div>
-        <div class="al-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="al-hp" aria-hidden="true"><label>Leave This Empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="al-actions">
           <button class="al-submit" id="alSubmit" type="submit">Turn On Alerts</button>
           <span class="al-hint" id="alStatus" role="status" aria-live="polite"></span>
@@ -1266,8 +1233,6 @@
     The Election Commission publishes the binding calendar for each year separately, and the legislature can change any of
     these rules. Reconfirm at <a href="https://scvotes.gov" target="_blank" rel="noopener">scvotes.gov</a> before relying on a date near its cutoff.
   </footer>
-
-  <p class="paidfor">Paid for by <a href="https://www.reesideforcongress.com/" target="_blank" rel="noopener">REESIDE FOR CONGRESS</a></p>
 
 </div>
 
@@ -2693,17 +2658,19 @@
     if (!FEC || !FEC.seats) return [];
     /* The roster file covers one cycle. In past mode it is still the right
        answer only if that cycle has already voted. */
-    if (PAST_MODE) {
-      if (FEC.cycle > y || at(generalDay(FEC.cycle), 19) > Date.now()) return [];
-    } else if (FEC.cycle !== y) return [];
+    if (PAST_MODE && (FEC.cycle > y || at(generalDay(FEC.cycle), 19) > Date.now())) return [];
     var d = FEC.general_election_date;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d))) return [];
     var p = String(d).split("-");
     var cycleDay = utc(+p[0], +p[1] - 1, +p[2]);
-    return FEC.seats.map(function (seat) {
-      /* Each seat is dated to its OWN next election, not to the cycle's. Both
-         Senate seats are listed, but only one is on this ballot; dating the
-         other to the same day would say it is. */
+    /* Each year's page lists only the seats on that year's ballot. The Senate
+       seat that is not up this cycle belongs to the year it is next elected:
+       listed on this cycle's page it showed a date two years out, with no year
+       printed, among races already held. */
+    return FEC.seats.filter(function (seat) {
+      return (seat.ballot_year || FEC.cycle) === y;
+    }).map(function (seat) {
+      /* Each seat is dated to its OWN next election, not to the cycle's. */
       var day = (seat.ballot_year && seat.ballot_year !== FEC.cycle)
         ? generalDay(seat.ballot_year) : cycleDay;
       return {
