@@ -26,6 +26,15 @@
         ],
         "createdAt": "2026-12-06T09:51:16.118Z",
         "reason": "fixed-size image canvas; clipping to the card frame is intended"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "scripts/card.html"
+        ],
+        "createdAt": "2026-12-06T09:52:23.808Z",
+        "reason": "the only uppercase is the one-line eyebrow label, copied from the site's own header; card approved by Ethan 2026-10-22"
       }
     ]
   }
