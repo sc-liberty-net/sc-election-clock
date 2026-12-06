@@ -8,6 +8,24 @@
         "value": "arial",
         "createdAt": "2026-11-30T19:14:50.916Z",
         "reason": "Claude: alerts/Logic.js builds HTML email; Arial is the email-safe face, web fonts don't load reliably in mail clients"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "scripts/card.html"
+        ],
+        "createdAt": "2026-12-06T09:51:15.886Z",
+        "reason": "Ethan approved this card 2026-10-22; it is a 1200x630 image source in the site's contrast-checked palette, not a page"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "scripts/card.html"
+        ],
+        "createdAt": "2026-12-06T09:51:16.118Z",
+        "reason": "fixed-size image canvas; clipping to the card frame is intended"
       }
     ]
   }

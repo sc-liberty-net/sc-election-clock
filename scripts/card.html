@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- The link-preview card (og.png, 1200x630). make-card.py screenshots #card.
+     Colours are the page's own palette; the mark matches favicon.svg. -->
+<html><head><meta charset="utf-8">
+<style>
+  :root{--bg:#1a2437;--panel:#2d3e5b;--line:#4c6285;--ink:#e9eff8;--dim:#a6b6cb;
+        --ev:#64a6ff;--ed:#ef6565;--good:#45c795;--sp:#f0c65f;}
+  *{box-sizing:border-box;margin:0}
+  body{background:#000;font-family:"Segoe UI",sans-serif;color:var(--ink)}
+  #card{width:1200px;height:630px;background:var(--bg);position:relative;overflow:hidden;padding:62px 80px}
+  .bar{position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,var(--ev) 0 33%,var(--ed) 33% 66%,var(--good) 66%)}
+  .eyebrow{font-size:22px;letter-spacing:.22em;font-weight:600;color:var(--dim);text-transform:uppercase}
+  .head{display:flex;align-items:center;gap:40px;margin-top:30px}
+  .markbox{width:220px;height:220px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:30px;
+           background:var(--panel);border:2px solid var(--line);
+           box-shadow:inset 0 1px 0 rgba(168,198,238,.11),0 12px 30px -10px rgba(2,6,14,.8)}
+  h1{font-size:80px;font-weight:700;letter-spacing:-.01em;line-height:1.02;margin:0 0 10px}
+  .sub{color:var(--dim);font-size:32px}
+  .track{position:absolute;left:80px;right:80px;top:478px;height:10px;border-radius:5px;background:var(--line)}
+  .past{position:absolute;left:0;top:0;bottom:0;width:22%;border-radius:5px;background:var(--dim)}
+  .stop{position:absolute;top:-17px;width:44px;height:44px;border-radius:50%;border:8px solid var(--bg);transform:translateX(-50%)}
+  .lab{position:absolute;top:42px;transform:translateX(-50%);font-size:24px;font-weight:600;white-space:nowrap}
+  .now{position:absolute;top:-62px;transform:translateX(-50%);font-size:20px;letter-spacing:.2em;font-weight:700}
+  .now:after{content:"";display:block;margin:6px auto 0;width:0;height:0;border:10px solid transparent;border-top-color:var(--ink)}
+</style></head><body>
+
+<div id="card">
+  <div class="bar"></div>
+  <div class="eyebrow">Unofficial · Rechecked every six hours</div>
+  <div class="head">
+    <div class="markbox">
+      <!-- A clock whose hands, at 10:08, make a check mark. -->
+      <svg viewBox="0 0 100 100" width="180" height="180">
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#e9eff8" stroke-width="9"/>
+        <path d="M50 21v7M79 50h-7M50 79v-7M21 50h7" stroke="#a6b6cb" stroke-width="5" stroke-linecap="round"/>
+        <path d="M33.5 39.5 L50 54 L71 28" fill="none" stroke="#45c795" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>South Carolina<br>Election Clock</h1>
+      <div class="sub">Every date between now and certification</div>
+    </div>
+  </div>
+  <div class="track"><div class="past"></div>
+    <div class="now" style="left:22%">NOW</div>
+    <div class="stop" style="left:8%;background:var(--sp)"></div><div class="lab" style="left:8%;color:var(--dim)">Registration</div>
+    <div class="stop" style="left:38%;background:var(--ev)"></div><div class="lab" style="left:38%;color:var(--ev)">Early Voting</div>
+    <div class="stop" style="left:66%;background:var(--ed)"></div><div class="lab" style="left:66%;color:var(--ed)">Election Day</div>
+    <div class="stop" style="left:94%;background:var(--good)"></div><div class="lab" style="left:94%;color:var(--good)">Certification</div>
+  </div>
+</div>
+</body></html>
