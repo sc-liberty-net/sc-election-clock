@@ -17,3 +17,16 @@ Needs Python with Playwright (`pip install playwright`, then `playwright install
 Run from the project folder, e.g. `python scripts/phone-test/phone.py` then `python scripts/phone-test/summ.py`. A clean run shows `escapes []`, `dead []`, `small: []` and `errs []` on every row.
 
 Emulation can't prove real-hardware behaviour (actual finger size, iOS Safari quirks, real network). Do one pass on a real phone too.
+
+## Check on a real phone
+
+None of these has been done yet. Each was flagged on 2026-10-04 as beyond what emulation can show.
+
+- **Time pop-up (F1):** in 2027 at a narrow width, tap the short time line, then tap the Citations bar under the pop-up. Citations should open and the pop-up should close. Check this in both real Chrome and Safari.
+- **Button focus (F2):** Safari on iPhone doesn't focus buttons on tap, so the focus fixes behave differently there. Check that nothing jumps or scrolls oddly after the year arrows, "Go To 2028" or a Check button.
+- **County picker:** after choosing a county and pressing iOS's "Done", the picker should keep focus without reopening.
+- **Older Safari (before 15):** it may scroll the page when focus is moved back to a control. The impact is low.
+- **Smoothness:** with the Assembly panel open, the clock should still tick smoothly on a real phone's graphics chip.
+- **Feel:** check double-tap zoom and scrolling.
+
+**A deliberate trade-off:** the F1 fix lets taps pass through the time pop-up (`pointer-events: none`). As a result, a mouse user in a narrow desktop window can no longer hover onto the pop-up to keep it open or select its text. That was accepted for a tooltip that holds no controls.
