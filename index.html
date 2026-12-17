@@ -105,7 +105,7 @@
      centred in that gap rather than shoved against the right margin — so the
      space to the left of the tile and the space to its right are equal, and the
      tile sits on the masthead's own vertical centre line. */
-  header { margin-bottom: 8px; }
+  header { margin-bottom: 14px; }
   /* Everything above the provenance banner now lives in here: the three lines
      of type, the year dial, and the live clock. The cap is 1000px; note that
      the page column itself is narrower, so the cap only bites on wide screens
@@ -883,7 +883,7 @@
   /* One of the panel bars, built the same way: a 3px rule on the top edge, a
      chevron and a plain title. Its colour is the Special-Elections yellow. */
   .al-panel {
-    margin: 0 0 8px; border: 1px solid var(--line); border-radius: 16px;
+    margin: 12px 0 0; scroll-margin-top: 12px; border: 1px solid var(--line); border-radius: 16px;
     background: var(--panel); box-shadow: var(--shadow);
     overflow: hidden; position: relative;
   }
@@ -899,6 +899,18 @@
   .al-panel[open] > summary .al-chev { transform: rotate(90deg); }
   .al-panel > summary:hover .al-title,
   .al-panel[open] > summary .al-title { color: var(--sp); }
+  /* The way in from the top of the page: one gold line under the year dial,
+     centred on the tile, that jumps down to the sign-up bar and opens it. Tall
+     enough to tap without looking like a button. */
+  .al-jumpbay { display: flex; justify-content: center; margin-top: 6px; }
+  .al-jump {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px;
+    font-size: 13px; font-weight: 600; color: var(--sp); text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .al-jump:hover { border-bottom-color: var(--sp); }
+  .al-jump:focus-visible { outline: 2px solid var(--sp); outline-offset: 2px; border-radius: 6px; }
+  .al-jump .arw { font-size: 1.25em; line-height: 1; }
   .al-body { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
   .al-body .lede { font-size: 13.5px; color: var(--ink-dim); line-height: 1.6; margin: 0 0 18px; max-width: 620px; }
   .al-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
@@ -1020,63 +1032,9 @@
           </div>
         </div>
       </div>
+      <div class="al-jumpbay"><a class="al-jump" id="alJump" href="#alerts">Get Election Alerts By Email <span class="arw" aria-hidden="true">&#8250;</span></a></div>
     </div>
   </header>
-
-  <!-- Election alerts. A panel bar like the others; a tap opens it into the full
-       form and puts the cursor in the email box. The form
-       posts to a Google Apps Script that keeps the list in a Google Sheet and sends
-       the mail (the alerts/ folder). -->
-  <details class="al-panel" id="alerts">
-    <summary>
-      <span class="sp-chev al-chev">&#9654;</span>
-      <span class="sp-title al-title">Get Election Alerts</span>
-    </summary>
-    <div class="al-body">
-      <p class="lede">The calendar on this page gets checked on its own every six hours. Sign up and we'll email you when a special election is called near you, plus reminders before each election: when registration is about to close, a week out, and the day before.</p>
-      <form id="alForm" novalidate>
-        <div class="al-grid">
-          <div class="al-field">
-            <label for="alEmail">Email</label>
-            <input id="alEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="alEmailHint">
-            <p class="al-hint" id="alEmailHint">Where the alerts go. You'll get one email to confirm it's you.</p>
-          </div>
-          <div class="al-field">
-            <label for="alCounty">County</label>
-            <select id="alCounty" name="county" required aria-describedby="alCountyHint"><option value="">Choose Your County</option></select>
-            <p class="al-hint" id="alCountyHint">Required. This is how we know which races are yours.</p>
-          </div>
-          <div class="al-field">
-            <label for="alTown">Town Or City <span class="al-opt">(Optional)</span></label>
-            <input id="alTown" name="town" type="text" autocomplete="address-level2" maxlength="60" aria-describedby="alTownHint">
-            <p class="al-hint" id="alTownHint">Narrows your alerts: we'll skip other towns' city and town council elections in your county.</p>
-          </div>
-          <div class="al-field">
-            <label for="alZip">ZIP Code <span class="al-opt">(Optional)</span></label>
-            <input id="alZip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="29[0-9]{3}" aria-describedby="alZipHint">
-            <p class="al-hint" id="alZipHint">Lets us narrow alerts further, to district races like state House and school board, as we add them.</p>
-          </div>
-          <fieldset class="al-scope al-wide">
-            <legend class="al-legend">Which Elections?</legend>
-            <div class="al-choices">
-              <label class="al-choice"><input type="radio" name="scope" value="local" checked><span>Just My Area<small data-titlecase="off">Your county, plus statewide races everyone votes in.</small></span></label>
-              <label class="al-choice"><input type="radio" name="scope" value="state"><span>All Of South Carolina<small data-titlecase="off">Every election in the state, wherever it is.</small></span></label>
-            </div>
-          </fieldset>
-          <div class="al-wide">
-            <label class="al-choice"><input type="checkbox" name="liberty" id="alLiberty"><span>Also Send Me News From South Carolina's Liberty Movement<small data-titlecase="off">Optional. Occasional updates from the people who run this page about freedom and peace in SC. Leave it unchecked and you'll get election alerts only.</small></span></label>
-          </div>
-        </div>
-        <div class="al-hp" aria-hidden="true"><label>Leave This Empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="al-actions">
-          <button class="al-submit" id="alSubmit" type="submit">Turn On Alerts</button>
-          <span class="al-hint" id="alStatus" role="status" aria-live="polite"></span>
-        </div>
-        <p class="al-fine">Your email and answers stay with the people who run this page and are used for the alerts you choose here. Every email has a one-click link to stop them.</p>
-      </form>
-      <div class="al-done hidden" id="alDone" tabindex="-1"></div>
-    </div>
-  </details>
 
   <!-- The source list is reference, not headline. It sits behind a bar like every
        other panel on the page: the tier word is on the bar itself, so a reader
@@ -1163,6 +1121,64 @@
       </div>
     </details>
   </div>
+
+  <!-- Election alerts. A panel bar like the others; a tap opens it into the full
+       form and puts the cursor in the email box. It sits under the voter
+       information, where readers are thinking about the dates; the gold link
+       under the year dial jumps here, so the sign-up is still found from the
+       top of the page. The form
+       posts to a Google Apps Script that keeps the list in a Google Sheet and sends
+       the mail (the alerts/ folder). -->
+  <details class="al-panel" id="alerts">
+    <summary>
+      <span class="sp-chev al-chev">&#9654;</span>
+      <span class="sp-title al-title">Get Election Alerts</span>
+    </summary>
+    <div class="al-body">
+      <p class="lede">The calendar on this page gets checked on its own every six hours. Sign up and we'll email you when a special election is called near you, plus reminders before each election: when registration is about to close, a week out, and the day before.</p>
+      <form id="alForm" novalidate>
+        <div class="al-grid">
+          <div class="al-field">
+            <label for="alEmail">Email</label>
+            <input id="alEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="alEmailHint">
+            <p class="al-hint" id="alEmailHint">Where the alerts go. You'll get one email to confirm it's you.</p>
+          </div>
+          <div class="al-field">
+            <label for="alCounty">County</label>
+            <select id="alCounty" name="county" required aria-describedby="alCountyHint"><option value="">Choose Your County</option></select>
+            <p class="al-hint" id="alCountyHint">Required. This is how we know which races are yours.</p>
+          </div>
+          <div class="al-field">
+            <label for="alTown">Town Or City <span class="al-opt">(Optional)</span></label>
+            <input id="alTown" name="town" type="text" autocomplete="address-level2" maxlength="60" aria-describedby="alTownHint">
+            <p class="al-hint" id="alTownHint">Narrows your alerts: we'll skip other towns' city and town council elections in your county.</p>
+          </div>
+          <div class="al-field">
+            <label for="alZip">ZIP Code <span class="al-opt">(Optional)</span></label>
+            <input id="alZip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="29[0-9]{3}" aria-describedby="alZipHint">
+            <p class="al-hint" id="alZipHint">Lets us narrow alerts further, to district races like state House and school board, as we add them.</p>
+          </div>
+          <fieldset class="al-scope al-wide">
+            <legend class="al-legend">Which Elections?</legend>
+            <div class="al-choices">
+              <label class="al-choice"><input type="radio" name="scope" value="local" checked><span>Just My Area<small data-titlecase="off">Your county, plus statewide races everyone votes in.</small></span></label>
+              <label class="al-choice"><input type="radio" name="scope" value="state"><span>All Of South Carolina<small data-titlecase="off">Every election in the state, wherever it is.</small></span></label>
+            </div>
+          </fieldset>
+          <div class="al-wide">
+            <label class="al-choice"><input type="checkbox" name="liberty" id="alLiberty"><span>Also Send Me News From South Carolina's Liberty Movement<small data-titlecase="off">Optional. Occasional updates from the people who run this page about freedom and peace in SC. Leave it unchecked and you'll get election alerts only.</small></span></label>
+          </div>
+        </div>
+        <div class="al-hp" aria-hidden="true"><label>Leave This Empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="al-actions">
+          <button class="al-submit" id="alSubmit" type="submit">Turn On Alerts</button>
+          <span class="al-hint" id="alStatus" role="status" aria-live="polite"></span>
+        </div>
+        <p class="al-fine">Your email and answers stay with the people who run this page and are used for the alerts you choose here. Every email has a one-click link to stop them.</p>
+      </form>
+      <div class="al-done hidden" id="alDone" tabindex="-1"></div>
+    </div>
+  </details>
 
   <hr class="rule">
 
@@ -3196,6 +3212,8 @@
   function openFromHash() { if (location.hash === '#alerts') panel.open = true; }
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
+  // The gold link under the year dial. The browser still does the scrolling.
+  $('alJump').addEventListener('click', function () { panel.open = true; });
 
   // ---- the form ----
   var fields = { email: $('alEmail'), county: sel, zip: $('alZip') };
