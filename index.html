@@ -105,7 +105,7 @@
      centred in that gap rather than shoved against the right margin — so the
      space to the left of the tile and the space to its right are equal, and the
      tile sits on the masthead's own vertical centre line. */
-  header { margin-bottom: 14px; }
+  header { margin-bottom: 8px; }
   /* Everything above the provenance banner now lives in here: the three lines
      of type, the year dial, and the live clock. The cap is 1000px; note that
      the page column itself is narrower, so the cap only bites on wide screens
@@ -361,7 +361,10 @@
   .provline code { font-size: .92em; }
   /* Green throughout, matching the Official chip it carries: the rule across the
      top, the marker, the hover and the focus ring all read as one object. */
-  .provwrap { margin-top: 0; margin-bottom: 8px; }
+  /* Two classes, so it outranks the later `.sp-panel { margin-top: 14px }`: the
+     8px gap under the year tile comes from the header alone, the same 8px as
+     between the election bars further down. */
+  .sp-panel.provwrap { margin-top: 0; margin-bottom: 8px; }
   #provPanel::before { background: var(--good); }
   #provPanel > summary .sp-chev { color: var(--good); }
   #provPanel > summary:hover .sp-title { color: var(--good); }
@@ -878,39 +881,66 @@
   .hidden { display: none !important; }
 
   /* ---- election alerts sign-up ----
-     The Special-Elections yellow, because what it mostly delivers is word of a
-     special election the day it is called. Every field says what it is for. */
+     Every field says what it is for. The form inside keeps the Special-Elections
+     yellow, because what it mostly delivers is word of a special election the
+     day it is called. */
   /* One of the panel bars, built the same way: a 3px rule on the top edge, a
-     chevron and a plain title. Its colour is the Special-Elections yellow. */
+     chevron and a plain title. The bar itself is green (chosen 2026-12-17), the
+     same green as the Yes! button in the pop-up that opens it. 8px above it, the
+     same gap as between the election bars further down. */
   .al-panel {
-    margin: 12px 0 0; scroll-margin-top: 12px; border: 1px solid var(--line); border-radius: 16px;
+    margin: 8px 0 0; scroll-margin-top: 12px; border: 1px solid var(--line); border-radius: 16px;
     background: var(--panel); box-shadow: var(--shadow);
     overflow: hidden; position: relative;
   }
-  .al-panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--sp); z-index: 1; }
+  .al-panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--good); z-index: 1; }
   .al-panel > summary {
     list-style: none; cursor: pointer; padding: 18px 20px 16px;
     display: flex; align-items: center; gap: 11px;
     box-sizing: border-box; min-height: 57px;   /* the height of the badge-carrying bars below it */
   }
   .al-panel > summary::-webkit-details-marker { display: none; }
-  .al-panel > summary:focus-visible { outline: 2px solid var(--sp); outline-offset: -2px; }
-  .al-panel > summary .al-chev { color: var(--sp); }
+  .al-panel > summary:focus-visible { outline: 2px solid var(--good); outline-offset: -2px; }
+  .al-panel > summary .al-chev { color: var(--good); }
   .al-panel[open] > summary .al-chev { transform: rotate(90deg); }
   .al-panel > summary:hover .al-title,
-  .al-panel[open] > summary .al-title { color: var(--sp); }
-  /* The way in from the top of the page: one gold line inside the year tile,
-     under the "Today is" line, that jumps down to the sign-up bar and opens it.
-     Tall enough to tap without looking like a button. */
-  .al-jumpbay { display: flex; justify-content: center; margin-top: 4px; }
-  .al-jump {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px;
-    font-size: 13px; font-weight: 600; color: var(--sp); text-decoration: none;
-    border-bottom: 1px solid transparent;
+  .al-panel[open] > summary .al-title { color: var(--good); }
+
+  /* The sign-up pop-up: a small card in the bottom corner, ten seconds after the
+     page loads. It does not block the page or take the keyboard focus, so a
+     reader in the middle of something is not interrupted. Yes! opens the alerts
+     bar; No Thanks and the X close it. On a phone it spans the bottom edge. */
+  .al-pop {
+    position: fixed; right: 20px; bottom: 20px; z-index: 60;
+    width: 300px; max-width: calc(100vw - 24px); box-sizing: border-box;
+    padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 16px;
+    background: var(--panel); box-shadow: var(--shadow), 0 18px 40px -12px rgba(2,6,14,.9);
+    overflow: hidden;
+    animation: al-pop-in .22s ease-out;
   }
-  .al-jump:hover { border-bottom-color: var(--sp); }
-  .al-jump:focus-visible { outline: 2px solid var(--sp); outline-offset: 2px; border-radius: 6px; }
-  .al-jump .arw { font-size: 1.25em; line-height: 1; }
+  .al-pop::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--good); }
+  @keyframes al-pop-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .al-pop-title { margin: 4px 40px 16px 0; font-size: 16px; font-weight: 650; line-height: 1.3; color: var(--ink); }
+  .al-pop-x {
+    position: absolute; top: 8px; right: 8px; width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 10px; background: transparent; color: var(--ink-dim);
+    font: inherit; font-size: 26px; line-height: 1; cursor: pointer;
+  }
+  .al-pop-x:hover { color: var(--ink); background: var(--panel-2); }
+  .al-pop-btns { display: flex; gap: 10px; }
+  .al-pop-btns button {
+    flex: 1 1 0; min-height: 44px; padding: 10px 14px; border-radius: 9px;
+    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .al-pop-yes { border: 1px solid var(--good); background: var(--good); color: var(--bg); }
+  .al-pop-yes:hover { filter: brightness(1.08); }
+  .al-pop-no { border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); }
+  .al-pop-no:hover { border-color: var(--ink-faint); }
+  .al-pop button:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .al-pop { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; }
+  }
   .al-body { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
   .al-body .lede { font-size: 13.5px; color: var(--ink-dim); line-height: 1.6; margin: 0 0 18px; max-width: 620px; }
   .al-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
@@ -1030,7 +1060,6 @@
               <span class="tzwarn hidden" id="tzWarn"></span>
             </div>
           </div>
-          <div class="al-jumpbay"><a class="al-jump" id="alJump" href="#alerts">Get Election Alerts By Email <span class="arw" aria-hidden="true">&#8250;</span></a></div>
         </div>
       </div>
     </div>
@@ -1124,15 +1153,15 @@
 
   <!-- Election alerts. A panel bar like the others; a tap opens it into the full
        form and puts the cursor in the email box. It sits under the voter
-       information, where readers are thinking about the dates; the gold link
-       under the year dial jumps here, so the sign-up is still found from the
-       top of the page. The form
+       information, where readers are thinking about the dates; the small pop-up
+       below (#alPop) offers it ten seconds after the page loads, so the sign-up
+       is still found by readers who never scroll this far. The form
        posts to a Google Apps Script that keeps the list in a Google Sheet and sends
        the mail (the alerts/ folder). -->
   <details class="al-panel" id="alerts">
     <summary>
       <span class="sp-chev al-chev">&#9654;</span>
-      <span class="sp-title al-title">Get Election Alerts</span>
+      <span class="sp-title al-title">Get Election Alerts By Email</span>
     </summary>
     <div class="al-body">
       <p class="lede">The calendar on this page gets checked on its own every six hours. Sign up and we'll email you when a special election is called near you, plus reminders before each election: when registration is about to close, a week out, and the day before.</p>
@@ -1179,6 +1208,17 @@
       <div class="al-done hidden" id="alDone" tabindex="-1"></div>
     </div>
   </details>
+
+  <!-- The sign-up pop-up. Fixed to the bottom corner; the script shows it ten
+       seconds after load (see "the pop-up" in the alerts script). -->
+  <div class="al-pop hidden" id="alPop" role="dialog" aria-labelledby="alPopTitle">
+    <button class="al-pop-x" id="alPopX" type="button" aria-label="Close" title="Close">&times;</button>
+    <p class="al-pop-title" id="alPopTitle">Get Election Alerts By Email</p>
+    <div class="al-pop-btns">
+      <button class="al-pop-yes" id="alPopYes" type="button">Yes!</button>
+      <button class="al-pop-no" id="alPopNo" type="button">No Thanks</button>
+    </div>
+  </div>
 
   <hr class="rule">
 
@@ -3212,8 +3252,28 @@
   function openFromHash() { if (location.hash === '#alerts') panel.open = true; }
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
-  // The gold link under the year dial. The browser still does the scrolling.
-  $('alJump').addEventListener('click', function () { panel.open = true; });
+
+  // ---- the pop-up ----
+  // Ten seconds after load, unless the reader is already at the sign-up: the bar
+  // is open, they arrived from a confirm or stop link (the banner), or they have
+  // just signed up. Yes! scrolls to the bar and opens it; No Thanks, the X and
+  // Escape just close it.
+  var pop = $('alPop');
+  function closePop() { pop.classList.add('hidden'); document.removeEventListener('keydown', popKey); }
+  function popKey(e) { if (e.key === 'Escape') closePop(); }
+  setTimeout(function () {
+    if (panel.open || !$('alBanner').classList.contains('hidden') ||!$('alDone').classList.contains('hidden')) return;
+    pop.classList.remove('hidden');
+    document.addEventListener('keydown', popKey);
+  }, 10000);
+  $('alPopNo').addEventListener('click', closePop);
+  $('alPopX').addEventListener('click', closePop);
+  $('alPopYes').addEventListener('click', function () {
+    closePop();
+    panel.open = true;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  });
 
   // ---- the form ----
   var fields = { email: $('alEmail'), county: sel, zip: $('alZip') };
