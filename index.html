@@ -899,12 +899,12 @@
   .al-panel[open] > summary .al-chev { transform: rotate(90deg); }
   .al-panel > summary:hover .al-title,
   .al-panel[open] > summary .al-title { color: var(--sp); }
-  /* The way in from the top of the page: one gold line under the year dial,
-     centred on the tile, that jumps down to the sign-up bar and opens it. Tall
-     enough to tap without looking like a button. */
-  .al-jumpbay { display: flex; justify-content: center; margin-top: 6px; }
+  /* The way in from the top of the page: one gold line inside the year tile,
+     under the "Today is" line, that jumps down to the sign-up bar and opens it.
+     Tall enough to tap without looking like a button. */
+  .al-jumpbay { display: flex; justify-content: center; margin-top: 4px; }
   .al-jump {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px;
+    display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 8px;
     font-size: 13px; font-weight: 600; color: var(--sp); text-decoration: none;
     border-bottom: 1px solid transparent;
   }
@@ -1030,9 +1030,9 @@
               <span class="tzwarn hidden" id="tzWarn"></span>
             </div>
           </div>
+          <div class="al-jumpbay"><a class="al-jump" id="alJump" href="#alerts">Get Election Alerts By Email <span class="arw" aria-hidden="true">&#8250;</span></a></div>
         </div>
       </div>
-      <div class="al-jumpbay"><a class="al-jump" id="alJump" href="#alerts">Get Election Alerts By Email <span class="arw" aria-hidden="true">&#8250;</span></a></div>
     </div>
   </header>
 
