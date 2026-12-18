@@ -3257,12 +3257,20 @@
   // Ten seconds after load, unless the reader is already at the sign-up: the bar
   // is open, they arrived from a confirm or stop link (the banner), or they have
   // just signed up. Yes! scrolls to the bar and opens it; No Thanks, the X and
-  // Escape just close it.
-  var pop = $('alPop');
-  function closePop() { pop.classList.add('hidden'); document.removeEventListener('keydown', popKey); }
+  // Escape just close it. Any of those answers, or a sign-up, is remembered in
+  // this browser, so the pop-up asks once and not on every visit. Where storage
+  // is blocked the try/catch lets the page carry on; it simply asks again.
+  var pop = $('alPop'), POP_KEY = 'alertsPopAnswered';
+  function popAnswered() { try { return localStorage.getItem(POP_KEY) === '1'; } catch (e) { return false; } }
+  function rememberPop() { try { localStorage.setItem(POP_KEY, '1'); } catch (e) {} }
+  function closePop() {
+    rememberPop();
+    pop.classList.add('hidden');
+    document.removeEventListener('keydown', popKey);
+  }
   function popKey(e) { if (e.key === 'Escape') closePop(); }
   setTimeout(function () {
-    if (panel.open || !$('alBanner').classList.contains('hidden') ||!$('alDone').classList.contains('hidden')) return;
+    if (popAnswered() || panel.open || !$('alBanner').classList.contains('hidden') ||!$('alDone').classList.contains('hidden')) return;
     pop.classList.remove('hidden');
     document.addEventListener('keydown', popKey);
   }, 10000);
@@ -3314,6 +3322,7 @@
     var btn = $('alSubmit'), status = $('alStatus');
     btn.disabled = true; text(status, 'Signing you up…');
     var finish = function () {
+      rememberPop();
       var doneEl = $('alDone');
       form.classList.add('hidden');
       doneEl.classList.remove('hidden');
