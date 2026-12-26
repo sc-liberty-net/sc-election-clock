@@ -953,7 +953,7 @@
     border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: inherit; font-size: 14px;
   }
   .al-field input:focus-visible, .al-field select:focus-visible, .al-choice input:focus-visible,
-  .al-submit:focus-visible { outline: 2px solid var(--sp); outline-offset: 1px; }
+  .al-submit:focus-visible { outline: 2px solid var(--good); outline-offset: 1px; }
   .al-field input[aria-invalid="true"], .al-field select[aria-invalid="true"] { border-color: var(--ed); }
   .al-hint { font-size: 12px; color: var(--ink-faint); margin: 6px 0 0; line-height: 1.5; }
   .al-hint.err { color: var(--ed); }
@@ -965,20 +965,20 @@
     border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); cursor: pointer;
     font-size: 13px; line-height: 1.45; color: var(--ink);
   }
-  .al-choice:has(input:checked) { border-color: var(--sp); }
-  .al-choice input { accent-color: var(--sp); width: 18px; height: 18px; margin: 1px 0 0; flex: none; }
+  .al-choice:has(input:checked) { border-color: var(--good); }
+  .al-choice input { accent-color: var(--good); width: 18px; height: 18px; margin: 1px 0 0; flex: none; }
   .al-choice small { display: block; color: var(--ink-faint); font-size: 12px; margin-top: 2px; }
   .al-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
   .al-submit {
-    min-height: 44px; padding: 12px 22px; border-radius: 9px; border: 1px solid var(--sp);
-    background: var(--sp); color: var(--bg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    min-height: 44px; padding: 12px 22px; border-radius: 9px; border: 1px solid var(--good);
+    background: var(--good); color: var(--bg); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .al-submit:hover:not(:disabled) { filter: brightness(1.08); }
   .al-submit:disabled { opacity: .6; cursor: progress; }
   .al-fine { font-size: 12px; color: var(--ink-faint); line-height: 1.55; margin: 14px 0 0; }
   .al-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .al-done { font-size: 14px; line-height: 1.65; color: var(--ink); }
-  .al-done b { color: var(--sp); }
+  .al-done b { color: var(--good); }
   .al-banner { border: 1px solid var(--sp); border-radius: 12px; background: var(--panel); padding: 14px 16px;
                margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--ink); box-shadow: var(--shadow); }
   .al-banner.bad { border-color: var(--ed); }
